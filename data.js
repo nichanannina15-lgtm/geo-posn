@@ -2,7 +2,7 @@
    COURSE_CODE = รหัสผ่านเข้าคอร์ส (แจกให้นักเรียนใช้ร่วมกัน ไม่ต้องนั่งเพิ่มทีละคน)
    DEMO = true จะมีปุ่ม "ดูตัวอย่างระบบ" ข้ามรหัสได้ → ตอนเปิดคอร์สจริงเปลี่ยนเป็น false */
 const COURSE_CODE = 'atlasposn_69';
-const DEMO = true;
+const DEMO = false;
 
 const makeQuiz = rows => rows.map(([q, c, a, e]) => ({
    q, c, a, e: e || 'คำตอบที่ถูกต้องคือ ' + c[a]
