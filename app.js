@@ -13,6 +13,7 @@ const W = (k, v) => {
         localStorage.setItem(k, JSON.stringify(v));
     } catch (e) { }
 };
+const APP_BASE_URL = new URL('.', document.currentScript.src);
 
 // ผูกพื้นที่เก็บข้อมูลเข้ากับชื่อผู้เรียนอัตโนมัติ
 const getUser = () => (L('geo_user', '') || '').trim();
@@ -190,7 +191,7 @@ function home() {
             const allL = getLessons(k);
             const chN = Array.isArray(C[k].chapters) ? ' · ' + C[k].chapters.length + ' บท' : '';
             const downloadFile = { phys: 'physical.zip', human: 'human.zip', tech: 'technics.zip' }[k];
-            return '<div class="card sheet"><div class=sh><span>SHEET 0' + (n + 1) + '</span><span>' + C[k].en + '</span></div><div class=ic>' + C[k].ic + '</div><h2>' + C[k].name + '</h2><div class=sub>' + allL.length + ' คลิป' + chN + ' · ' + quizCount(k) + ' ข้อสอบ · ' + (C[k].vocab || []).length + ' ศัพท์</div>' + sb(pct(k)) + '<div class=row><button class=btn onclick="course(\'' + k + '\',' + Math.min((done[k] || []).length, Math.max(allL.length - 1, 0)) + ')">เข้าเรียน</button><button class="btn alt" onclick="vocab(\'' + k + '\')">คำศัพท์</button><a class="btn alt" style="text-decoration:none" href="downloads/' + downloadFile + '" download>ดาวน์โหลดไฟล์เรียนกดที่นี่</a></div></div>';
+            return '<div class="card sheet"><div class=sh><span>SHEET 0' + (n + 1) + '</span><span>' + C[k].en + '</span></div><div class=ic>' + C[k].ic + '</div><h2>' + C[k].name + '</h2><div class=sub>' + allL.length + ' คลิป' + chN + ' · ' + quizCount(k) + ' ข้อสอบ · ' + (C[k].vocab || []).length + ' ศัพท์</div>' + sb(pct(k)) + '<div class=row><button class=btn onclick="course(\'' + k + '\',' + Math.min((done[k] || []).length, Math.max(allL.length - 1, 0)) + ')">เข้าเรียน</button><button class="btn alt" onclick="vocab(\'' + k + '\')">คำศัพท์</button><a class="btn alt" style="text-decoration:none" href="' + new URL('downloads/' + downloadFile, APP_BASE_URL).href + '" download>ดาวน์โหลดไฟล์เรียนกดที่นี่</a></div></div>';
         }).join('') + '</div>');
     const e = $('#tp');
     let n = 0;
